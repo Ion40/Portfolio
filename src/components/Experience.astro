@@ -4,13 +4,12 @@ import ExperienceItem from "./ExperienceItem.astro";
 
 type ExperienceProject = Project & {
   startDate: string;
-  period: string;
   achievement: string;
 };
 
 const experienceProjects = projects
   .filter((project): project is ExperienceProject =>
-    Boolean(project.startDate && project.period && project.achievement),
+    Boolean(project.startDate && project.achievement),
   )
   .sort((first, second) => first.startDate.localeCompare(second.startDate));
 ---
@@ -37,10 +36,6 @@ const experienceProjects = projects
       durante mi trayectoria.
     </p>
 
-    <p class="mt-3 text-sm text-slate-400">
-      Orden cronológico por fecha de inicio; algunos proyectos se desarrollaron
-      en paralelo.
-    </p>
   </header>
 
   <ol class="timeline-list relative grid gap-y-8">
@@ -60,9 +55,4 @@ const experienceProjects = projects
     content: "";
   }
 
-  @media (min-width: 640px) {
-    .timeline-list::before {
-      inset-inline-start: 10.75rem;
-    }
-  }
 </style>
