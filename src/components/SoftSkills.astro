@@ -1,0 +1,20 @@
+---
+import { softSkills } from "../data/skills";
+---
+
+<section id="habilidades" aria-labelledby="soft-skills-title" class="scroll-mt-24 py-24">
+  <header class="mb-8 max-w-2xl">
+    <p class="mb-3 text-sm font-medium text-teal-300">Habilidades blandas</p>
+    <h2 id="soft-skills-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      Cómo colaboro en los equipos
+    </h2>
+  </header>
+
+  <ul class="flex flex-wrap gap-3">
+    {softSkills.map((skill) => (
+      <li class="rounded-full border border-slate-700 bg-slate-900/50 px-4 py-2 text-sm text-slate-200 sm:text-base">
+        {skill}
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,25 @@
+---
+import type { SkillGroup } from "../data/skills";
+import TechnologyIcon from "./TechnologyIcon.astro";
+
+interface Props {
+  group: SkillGroup;
+}
+
+const { group } = Astro.props;
+---
+
+<li>
+  <article class="h-full rounded-xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6">
+    <h3 class="text-lg font-semibold text-white">{group.title}</h3>
+
+    <ul aria-label={"Competencias de " + group.title} class="mt-4 flex flex-wrap gap-2">
+      {group.skills.map((skill) => (
+        <li class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1.5 text-xs leading-snug text-slate-300">
+          <TechnologyIcon name={skill} />
+          <span>{skill}</span>
+        </li>
+      ))}
+    </ul>
+  </article>
+</li>

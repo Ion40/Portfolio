@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import profileImage from "../assets/profile.png";
+---
+
+<section
+  id="inicio"
+  aria-labelledby="intro-title"
+  class="relative z-10 grid w-full items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16"
+>
+  <figure class="mx-auto w-full max-w-xs lg:max-w-none">
+    <Image
+      src={profileImage}
+      alt="Retrato profesional de César Jonathan Mejía Calderón"
+      width={480}
+      height={480}
+      fit="cover"
+      format="webp"
+      quality={82}
+      class="aspect-square w-full rounded-3xl object-cover object-[center_38%] ring-1 ring-white/10"
+    />
+  </figure>
+
+  <div>
+    <p class="mb-5 flex items-center gap-3 text-sm font-medium text-teal-300">
+      <span aria-hidden="true" class="size-2 rounded-full bg-teal-300"></span>
+      San Marcos, Carazo · Nicaragua
+    </p>
+
+    <h1
+      id="intro-title"
+      class="text-[clamp(2.5rem,1.5rem_+_4vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-white"
+    >
+      César Jonathan Mejía Calderón
+    </h1>
+
+    <p class="mt-4 text-xl font-semibold text-teal-300 sm:text-2xl">
+      Ingeniero en Sistemas de Información · Desarrollador web y móvil
+    </p>
+
+    <p class="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+      Más de 6 años creando aplicaciones web, móviles y plataformas de negocio.
+      Desarrollo soluciones full stack con atención a la seguridad, la mantenibilidad
+      y las necesidades de quienes las utilizan.
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-4">
+      <a
+        href="#proyectos"
+        class="rounded-lg bg-teal-300 px-5 py-3 font-semibold text-slate-950 transition-colors hover:bg-teal-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
+      >
+        Ver proyectos
+      </a>
+
+      <a
+        href="mailto:cesarcalderon40@hotmail.com"
+        class="rounded-lg border border-slate-700 px-5 py-3 font-semibold text-slate-100 transition-colors hover:border-teal-300 hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
+      >
+        Contactarme
+      </a>
+
+      <a
+        href="/cv-cesar-jonathan-mejia-calderon.pdf"
+        download="CV-Cesar-Jonathan-Mejia-Calderon.pdf"
+        class="rounded-lg border border-slate-700 px-5 py-3 font-semibold text-slate-100 transition-colors hover:border-teal-300 hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
+      >
+        Descargar CV
+      </a>
+    </div>
+  </div>
+</section>

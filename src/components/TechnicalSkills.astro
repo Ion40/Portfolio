@@ -1,0 +1,17 @@
+---
+import { skillGroups } from "../data/skills";
+import SkillGroup from "./SkillGroup.astro";
+---
+
+<section id="competencias" aria-labelledby="skills-title" class="scroll-mt-24 py-24">
+  <header class="mb-10 max-w-2xl">
+    <p class="mb-3 text-sm font-medium text-teal-300">Competencias técnicas</p>
+    <h2 id="skills-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      Herramientas que uso para construir soluciones
+    </h2>
+  </header>
+
+  <ul class="grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-4">
+    {skillGroups.map((group) => <SkillGroup group={group} />)}
+  </ul>
+</section>

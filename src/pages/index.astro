@@ -1,0 +1,29 @@
+---
+import Contact from "../components/Contact.astro";
+import Education from "../components/Education.astro";
+import Experience from "../components/Experience.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import SoftSkills from "../components/SoftSkills.astro";
+import TechnicalSkills from "../components/TechnicalSkills.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <Header />
+  <main id="contenido" class="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-12">
+    <div class="flex min-h-[75dvh] items-center py-20">
+      <Hero />
+    </div>
+
+    <Projects />
+    <Experience />
+    <TechnicalSkills />
+    <SoftSkills />
+    <Education />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

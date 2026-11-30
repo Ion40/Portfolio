@@ -1,0 +1,47 @@
+---
+import { education, additionalStudies } from "../data/education";
+import EducationCard from "./EducationCard.astro";
+---
+
+<section
+  id="formacion"
+  aria-labelledby="education-title"
+  class="scroll-mt-24 py-24"
+>
+  <header class="mb-10 max-w-2xl">
+    <p class="mb-3 text-sm font-medium text-teal-300">Formación</p>
+
+    <h2
+      id="education-title"
+      class="text-3xl font-bold tracking-tight text-white sm:text-4xl"
+    >
+      Estudios y aprendizaje continuo
+    </h2>
+  </header>
+
+  <div class="grid gap-10">
+    <section aria-labelledby="academic-title">
+      <h3 id="academic-title" class="mb-4 text-xl font-semibold text-white">
+        Formación académica
+      </h3>
+
+      <ul class="grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">
+        {education.map((entry) => (
+          <EducationCard entry={entry} />
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="additional-title">
+      <h3 id="additional-title" class="mb-4 text-xl font-semibold text-white">
+        Otros estudios
+      </h3>
+
+      <ul class="grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">
+        {additionalStudies.map((entry) => (
+          <EducationCard entry={entry} />
+        ))}
+      </ul>
+    </section>
+  </div>
+</section>

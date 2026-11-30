@@ -1,0 +1,36 @@
+---
+import { projects } from "../data/projects";
+import Card from "./Card.astro";
+---
+
+<section
+  id="proyectos"
+  aria-labelledby="projects-title"
+  class="scroll-mt-24 py-24"
+>
+  <header class="mb-10 max-w-2xl">
+    <p class="mb-3 text-sm font-medium text-teal-300">
+      Proyectos seleccionados
+    </p>
+
+    <h2
+      id="projects-title"
+      class="text-3xl font-bold tracking-tight text-white sm:text-4xl"
+    >
+      Sistemas para necesidades reales
+    </h2>
+
+    <p class="mt-4 leading-7 text-slate-300">
+      Algunos de los proyectos web, móviles y de negocio en los que he
+      trabajado.
+    </p>
+  </header>
+
+  <ul class="grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-5">
+    {projects.map((project) => (
+      <li>
+        <Card project={project} />
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,180 @@
+---
+import { Image } from "astro:assets";
+import type { ProjectEvidence } from "../data/projects";
+
+interface Props {
+  projectId: string;
+  projectTitle: string;
+  evidence: ProjectEvidence[];
+}
+
+const { projectId, projectTitle, evidence } = Astro.props;
+const dialogTitleId = `${projectId}-evidence-title`;
+---
+
+<div data-evidence-gallery class="mt-5 grid gap-4 md:grid-cols-2">
+  {evidence.map((item, index) => (
+    <figure class="overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+      <button
+        type="button"
+        data-gallery-open={index}
+        aria-label={`Abrir galería: ${item.caption}`}
+        class="group relative block w-full cursor-zoom-in overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
+      >
+        <Image
+          src={item.image}
+          alt=""
+          width={960}
+          height={Math.round(960 * item.image.height / item.image.width)}
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+          class="block h-auto w-full transition-transform duration-200 group-hover:scale-[1.02]"
+        />
+        <span class="absolute bottom-3 right-3 rounded-md bg-slate-950/90 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/20">
+          Ver en galería
+        </span>
+      </button>
+      <figcaption class="border-t border-slate-700 px-3 py-2 text-sm text-slate-300">
+        {item.caption}
+      </figcaption>
+    </figure>
+  ))}
+
+  <dialog
+    aria-labelledby={dialogTitleId}
+    data-gallery-dialog
+    class="m-auto max-h-[94dvh] w-[96vw] max-w-7xl overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-0 text-slate-100 shadow-2xl"
+  >
+    <div class="flex max-h-[94dvh] flex-col">
+      <header class="flex items-center justify-between gap-4 border-b border-slate-800 px-4 py-3 sm:px-6">
+        <div>
+          <h2 id={dialogTitleId} class="font-semibold text-white">{projectTitle}</h2>
+          <p class="text-sm text-slate-400">Capturas de evidencia</p>
+        </div>
+        <button
+          type="button"
+          data-gallery-close
+          class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:border-teal-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+        >
+          Cerrar <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="flex min-h-0 items-center gap-2 p-2 sm:gap-4 sm:p-4">
+        <button
+          type="button"
+          data-gallery-previous
+          hidden={evidence.length <= 1}
+          aria-label="Imagen anterior"
+          class="grid size-10 shrink-0 place-items-center rounded-full border border-slate-700 text-xl text-slate-200 hover:border-teal-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+
+        <div class="min-w-0 flex-1">
+          {evidence.map((item, index) => (
+            <figure data-gallery-slide hidden={index !== 0} class="m-0">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                width={1600}
+                height={Math.round(1600 * item.image.height / item.image.width)}
+                format="webp"
+                quality={84}
+                loading="lazy"
+                decoding="async"
+                class="mx-auto block max-h-[72dvh] w-auto max-w-full object-contain"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          data-gallery-next
+          hidden={evidence.length <= 1}
+          aria-label="Imagen siguiente"
+          class="grid size-10 shrink-0 place-items-center rounded-full border border-slate-700 text-xl text-slate-200 hover:border-teal-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <footer class="flex items-center justify-between gap-4 border-t border-slate-800 px-4 py-3 text-sm sm:px-6">
+        <p data-gallery-caption aria-live="polite" class="text-slate-300">
+          {evidence[0]?.caption}
+        </p>
+        <p data-gallery-count class="shrink-0 text-slate-400">
+          1 de {evidence.length}
+        </p>
+      </footer>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll("[data-evidence-gallery]").forEach((gallery) => {
+    const dialog = gallery.querySelector("[data-gallery-dialog]");
+
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    const triggers = Array.from(gallery.querySelectorAll("[data-gallery-open]"));
+    const slides = Array.from(dialog.querySelectorAll("[data-gallery-slide]"));
+    const previous = dialog.querySelector("[data-gallery-previous]");
+    const next = dialog.querySelector("[data-gallery-next]");
+    const close = dialog.querySelector("[data-gallery-close]");
+    const caption = dialog.querySelector("[data-gallery-caption]");
+    const counter = dialog.querySelector("[data-gallery-count]");
+    let activeIndex = 0;
+
+    const showSlide = (index) => {
+      activeIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, slideIndex) => {
+        slide.hidden = slideIndex !== activeIndex;
+      });
+
+      const trigger = triggers[activeIndex];
+      const slideCaption = trigger?.getAttribute("aria-label")?.replace("Abrir galería: ", "") ?? "";
+
+      if (caption) caption.textContent = slideCaption;
+      if (counter) counter.textContent = `${activeIndex + 1} de ${slides.length}`;
+    };
+
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener("click", () => {
+        showSlide(index);
+        dialog.showModal();
+      });
+    });
+
+    previous?.addEventListener("click", () => showSlide(activeIndex - 1));
+    next?.addEventListener("click", () => showSlide(activeIndex + 1));
+    close?.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showSlide(activeIndex - 1);
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showSlide(activeIndex + 1);
+      }
+    });
+  });
+</script>
+
+<style>
+  dialog::backdrop {
+    background: rgb(2 6 23 / 0.88);
+    backdrop-filter: blur(4px);
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const key = name
+  .toLowerCase()
+  .replace(/\s+\d+(?:\.\d+)?$/, "")
+  .replace(/[^a-z0-9]/g, "");
+
+const icons: Record<string, string | string[]> = {
+  react: "react.svg",
+  nodejs: "nodedotjs.svg",
+  sqlserver: "sqlserver.svg",
+  cybersource: "cybersource.png",
+  laravel: "laravel.svg",
+  livewire: "livewire.svg",
+  mysql: "mysql.svg",
+  flutter: "flutter.svg",
+  dart: "dart.svg",
+  sqlite: "sqlite.svg",
+  websockets: "websocket.svg",
+  firebase: "firebase.svg",
+  fcm: "fcm.svg",
+  php: "php.svg",
+  html5: "html5.svg",
+  css3: "css.svg",
+  javascript: "javascript.svg",
+  codeigniter: "codeigniter.svg",
+  gitgithub: ["git.svg", "github.svg"],
+};
+
+const mappedIcons = icons[key];
+const files = Array.isArray(mappedIcons)
+  ? mappedIcons
+  : mappedIcons
+    ? [mappedIcons]
+    : [];
+const iconSize = key === "gitgithub" ? 14 : 18;
+const iconWidth = key === "cybersource" ? 56 : iconSize;
+const iconHeight = key === "cybersource" ? 14 : iconSize;
+---
+
+{files.map((file) =>
+  file === "cybersource.png" ? (
+    <span
+      aria-hidden="true"
+      class="inline-flex h-6 w-16 shrink-0 items-center justify-center rounded-sm bg-white px-1"
+    >
+      <img
+        src={`/technology-icons/${file}`}
+        alt=""
+        width={iconWidth}
+        height={iconHeight}
+        style={`width:${iconWidth}px;height:${iconHeight}px;max-width:none`}
+        class="block object-contain"
+      />
+    </span>
+  ) : (
+    <img
+      src={`/technology-icons/${file}`}
+      alt=""
+      aria-hidden="true"
+      width={iconSize}
+      height={iconSize}
+      style={`width:${iconSize}px;height:${iconSize}px;max-width:none`}
+      class="block shrink-0 object-contain"
+    />
+  ),
+)}

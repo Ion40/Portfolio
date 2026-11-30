@@ -1,0 +1,35 @@
+---
+import { getProjectId, type Project } from "../data/projects";
+import TechnologyIcon from "./TechnologyIcon.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const projectId = getProjectId(project);
+---
+
+<article id={projectId} class="flex h-full scroll-mt-24 flex-col rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition-colors hover:border-teal-300/50">
+  <header class="flex flex-wrap items-start justify-between gap-3">
+    <h3 class="text-xl font-semibold text-white">{project.title}</h3>
+
+    {project.period && <p class="text-sm text-slate-400">{project.period}</p>}
+  </header>
+
+  <div class="mt-4 flex flex-1 flex-col">
+    <p class="leading-7 text-slate-300">{project.description}</p>
+
+    <ul
+      class="mt-auto flex flex-wrap gap-2 pt-6"
+      aria-label="Tecnologías utilizadas"
+    >
+      {project.technologies.map((technology) => (
+        <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-950/50 px-2 py-1 text-xs leading-none text-slate-200">
+          <TechnologyIcon name={technology} />
+          {technology}
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>
